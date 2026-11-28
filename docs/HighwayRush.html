@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Highway Rush - BeauSlush</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5027376166893400" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<section class="rush-page" aria-labelledby="rushTitle">
+    <header class="rush-heading">
+        <div>
+            <h1 id="rushTitle">Highway Rush</h1>
+        </div>
+        <button type="button" id="startButton" class="rush-start">Start driving</button>
+    </header>
+    <div class="rush-hud" aria-live="polite">
+        <div class="rush-stat"><span>Distance</span><strong><span id="score">0</span><small>m</small></strong></div>
+        <div class="rush-stat"><span>Best run</span><strong><span id="bestScore">0</span><small>m</small></strong></div>
+        <div class="rush-stat rush-speed"><span>Speed</span><strong><span id="speed">0</span><small>km/h</small></strong></div>
+        <div class="rush-stat"><span>Points</span><strong id="points">0</strong></div>
+    </div>
+    <div class="rush-game-shell">
+        <canvas id="gameCanvas" tabindex="0" role="application" aria-label="Highway Rush game. Use left and right arrow keys or A and D to change lanes.">
+            Your browser does not support canvas.
+        </canvas>
+        <div class="rush-overlay" id="gameOverlay">
+            <span class="rush-overlay-icon" aria-hidden="true">🏁</span>
+            <strong id="overlayTitle">Ready to go?</strong>
+            <span id="overlayHint">Dodge traffic and see how far you can go.</span>
+            <button type="button" id="overlayButton" class="rush-start">Start driving</button>
+        </div>
+    </div>
+    <div class="rush-controls">
+        <p id="gameMessage" class="rush-live-message" aria-live="polite">Five lanes. One car. Don't blink.</p>
+        <div class="rush-touch-controls" aria-label="Touch controls">
+            <button type="button" class="rush-steer" data-steer="-1" aria-label="Steer left">←</button>
+            <button type="button" class="rush-steer" data-steer="1" aria-label="Steer right">→</button>
+        </div>
+    </div>
+    <section class="rush-garage" aria-labelledby="garageTitle">
+        <header class="rush-garage-heading">
+            <div>
+                <h2 id="garageTitle">Vehicle shop</h2>
+                <p>Earn 1 point every 10 metres.</p>
+            </div>
+        </header>
+        <div class="rush-vehicle-grid">
+            <button type="button" class="rush-vehicle" data-vehicle="car" data-price="0" aria-pressed="true">
+                <span class="rush-vehicle-icon" aria-hidden="true">🚗</span>
+                <strong>Car</strong>
+                <small>Pre-owned · Free</small>
+                <span class="rush-vehicle-action">Selected</span>
+            </button>
+            <button type="button" class="rush-vehicle" data-vehicle="van" data-price="25" aria-pressed="false">
+                <span class="rush-vehicle-icon" aria-hidden="true">🚐</span>
+                <strong>Van</strong>
+                <small>25 points</small>
+                <span class="rush-vehicle-action">Unlock</span>
+            </button>
+            <button type="button" class="rush-vehicle" data-vehicle="lorry" data-price="50" aria-pressed="false">
+                <span class="rush-vehicle-icon" aria-hidden="true">🚚</span>
+                <strong>Lorry</strong>
+                <small>50 points</small>
+                <span class="rush-vehicle-action">Unlock</span>
+            </button>
+            <button type="button" class="rush-vehicle" data-vehicle="motorcycle" data-price="75" aria-pressed="false">
+                <span class="rush-vehicle-icon" aria-hidden="true">🏍️</span>
+                <strong>Motorbike</strong>
+                <small>75 points</small>
+                <span class="rush-vehicle-action">Unlock</span>
+            </button>
+            <button type="button" class="rush-vehicle" data-vehicle="racecar" data-price="150" aria-pressed="false">
+                <span class="rush-vehicle-icon" aria-hidden="true">🏎️</span>
+                <strong>Racecar</strong>
+                <small>150 points</small>
+                <span class="rush-vehicle-action">Unlock</span>
+            </button>
+        </div>
+        <div class="rush-paint-shop">
+            <div class="rush-paint-heading">
+                <h3>Paint shop</h3>
+            </div>
+            <div class="rush-color-grid">
+                <button type="button" class="rush-color" data-color="original" data-price="0" aria-pressed="true">
+                    <span class="rush-color-swatch rush-original-swatch" aria-hidden="true"></span>
+                    <strong>Original</strong>
+                    <small>Free</small>
+                    <span class="rush-color-action">Selected</span>
+                </button>
+                <button type="button" class="rush-color" data-color="ruby" data-hex="#f24b63" data-price="10" aria-pressed="false">
+                    <span class="rush-color-swatch" style="--paint-color: #f24b63" aria-hidden="true"></span>
+                    <strong>Ruby</strong>
+                    <small>10 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+                <button type="button" class="rush-color" data-color="ocean" data-hex="#18a8e0" data-price="10" aria-pressed="false">
+                    <span class="rush-color-swatch" style="--paint-color: #18a8e0" aria-hidden="true"></span>
+                    <strong>Ocean</strong>
+                    <small>10 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+                <button type="button" class="rush-color" data-color="sunshine" data-hex="#f2b938" data-price="10" aria-pressed="false">
+                    <span class="rush-color-swatch" style="--paint-color: #f2b938" aria-hidden="true"></span>
+                    <strong>Sunshine</strong>
+                    <small>10 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+                <button type="button" class="rush-color" data-color="mint" data-hex="#35b982" data-price="10" aria-pressed="false">
+                    <span class="rush-color-swatch" style="--paint-color: #35b982" aria-hidden="true"></span>
+                    <strong>Mint</strong>
+                    <small>10 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+                <button type="button" class="rush-color" data-color="violet" data-hex="#895fe8" data-price="10" aria-pressed="false">
+                    <span class="rush-color-swatch" style="--paint-color: #895fe8" aria-hidden="true"></span>
+                    <strong>Violet</strong>
+                    <small>10 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+                <button type="button" class="rush-color" data-color="rainbow" data-hex="rainbow" data-price="50" aria-pressed="false">
+                    <span class="rush-color-swatch rush-rainbow-swatch" aria-hidden="true"></span>
+                    <strong>Rainbow</strong>
+                    <small>50 points</small>
+                    <span class="rush-color-action">Buy</span>
+                </button>
+            </div>
+        </div>
+        <p id="garageMessage" class="rush-garage-message" aria-live="polite">Choose a vehicle to drive or unlock.</p>
+    </section>
+</section>
+<style>
+    .rush-page { --rush-ink: #263b55; --rush-muted: #71829b; width: min(100%, 880px); margin: 0 auto; padding: .25rem 0 1rem; color: var(--rush-ink); }
+    .rush-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .85rem; }
+    .rush-heading h1 { margin: 0; color: #263b55; font-size: clamp(1.55rem, 5vw, 2.15rem); font-weight: 800; letter-spacing: -.04em; }
+    .rush-start { min-height: 42px; padding: .5rem 1rem; border: 1px solid #1b6df5; border-radius: 12px; background: #1b6df5; color: #fff; font: inherit; font-size: .8rem; font-weight: 750; box-shadow: 0 8px 20px rgba(27,109,245,.16); cursor: pointer; touch-action: manipulation; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .rush-start:hover { transform: translateY(-2px); background: #225dce; box-shadow: 0 12px 24px rgba(27,109,245,.2); }
+    .rush-start:focus-visible, .rush-steer:focus-visible { outline: 3px solid #477be0; outline-offset: 3px; }
+    .rush-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; margin-bottom: .6rem; }
+    .rush-stat { display: flex; justify-content: space-between; align-items: center; gap: .3rem; padding: .55rem .75rem; border: 1px solid #dfe8ff; border-radius: 14px; background: #fff; box-shadow: 0 8px 20px rgba(49,83,137,.06); }
+    .rush-stat > span { color: var(--rush-muted); font-size: .65rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+    .rush-stat strong { color: #263b55; font-size: 1.1rem; font-variant-numeric: tabular-nums; line-height: 1; }
+    .rush-stat small { margin-left: .2rem; color: #71829b; font-size: .57rem; }
+    .rush-game-shell { position: relative; width: min(100%, 470px); height: min(69vh, 650px); min-height: 360px; margin: 0 auto; overflow: hidden; border: 1px solid #c9d8ed; border-radius: 22px; background: #193d39; box-shadow: 0 15px 35px rgba(49,83,137,.13); }
+    #gameCanvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    #gameCanvas:focus-visible { box-shadow: inset 0 0 0 3px #477be0; }
+    .rush-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .6rem; padding: 1.5rem; background: linear-gradient(180deg, rgba(10,19,30,.14), rgba(10,19,30,.73)); text-align: center; }
+    .rush-overlay[hidden] { display: none; }
+    .rush-overlay-icon { font-size: 2rem; filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+    .rush-overlay strong { color: #fff; font-size: 1.45rem; font-weight: 850; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+    .rush-overlay > span:not(.rush-overlay-icon) { max-width: 260px; color: #d3dfed; font-size: .82rem; line-height: 1.45; }
+    .rush-overlay .rush-start { margin-top: .5rem; }
+    .rush-controls { display: flex; justify-content: center; align-items: center; gap: .75rem; width: min(100%, 470px); margin: .65rem auto 0; }
+    .rush-live-message { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .rush-touch-controls { display: flex; align-items: center; gap: .65rem; }
+    .rush-steer { display: grid; place-items: center; width: 44px; height: 38px; border: 1px solid #cfdbec; border-radius: 11px; background: #f3f7ff; color: #34527f; font: inherit; font-size: 1.25rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    .rush-steer:hover, .rush-steer:active { border-color: #8faee0; background: #e8f0ff; }
+    .rush-garage { margin-top: 1rem; padding: 1rem; border: 1px solid #dfe8ff; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px rgba(49,83,137,.08); }
+    .rush-garage-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+    .rush-garage-heading h2 { margin: 0; color: #263b55; font-size: 1.1rem; font-weight: 800; }
+    .rush-garage-heading p { margin: .15rem 0 0; color: #71829b; font-size: .73rem; }
+    .rush-vehicle-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+    .rush-vehicle { display: grid; justify-items: center; align-content: start; gap: .28rem; min-width: 0; min-height: 126px; padding: .65rem .35rem; border: 1px solid #dbe5f2; border-radius: 15px; background: #f7faff; color: #263b55; font: inherit; text-align: center; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .rush-vehicle:hover { transform: translateY(-2px); border-color: #8faee0; }
+    .rush-vehicle[aria-pressed="true"] { border-color: #477be0; background: #eef4ff; box-shadow: inset 0 0 0 1px #477be0; }
+    .rush-vehicle-icon { font-size: 1.6rem; line-height: 1.2; }
+    .rush-vehicle strong { font-size: .78rem; }
+    .rush-vehicle small { min-height: 1.4em; color: #71829b; font-size: .62rem; }
+    .rush-vehicle-action { color: #477be0; font-size: .65rem; font-weight: 800; }
+    .rush-vehicle:disabled { cursor: not-allowed; opacity: .56; }
+    .rush-paint-shop { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid #e4ebf6; }
+    .rush-paint-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .5rem; }
+    .rush-paint-heading h3 { margin: 0; color: #344d70; font-size: .82rem; font-weight: 800; }
+    .rush-color-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
+    .rush-color { display: grid; justify-items: center; gap: .2rem; min-width: 0; padding: .5rem .25rem; border: 1px solid #dbe5f2; border-radius: 12px; background: #f7faff; color: #263b55; font: inherit; cursor: pointer; }
+    .rush-color:hover { border-color: #8faee0; }
+    .rush-color[aria-pressed="true"] { border-color: #477be0; background: #eef4ff; box-shadow: inset 0 0 0 1px #477be0; }
+    .rush-color-swatch { display: block; width: 23px; height: 23px; border: 2px solid rgba(38,59,85,.16); border-radius: 50%; background: var(--paint-color); }
+    .rush-original-swatch { background: #328df2; }
+    .rush-rainbow-swatch { background: linear-gradient(90deg, #f00, #ff7f00, #ff0, #00c853, #06f, #4b0082, #9400d3); }
+    .rush-color strong { font-size: .65rem; }
+    .rush-color small, .rush-color-action { color: #71829b; font-size: .58rem; }
+    .rush-color-action { color: #477be0; font-weight: 800; }
+    .rush-garage-message { min-height: 1.2em; margin: .65rem 0 0; color: #466183; font-size: .72rem; }
+    @media (max-width: 520px) {
+        .rush-page { padding-top: 0; }
+        .rush-heading { margin-bottom: .65rem; }
+        .rush-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rush-stat { display: grid; justify-items: center; gap: .25rem; padding: .5rem .3rem; }
+        .rush-stat strong { font-size: 1rem; }
+        .rush-game-shell { height: min(62vh, 650px); min-height: 330px; border-radius: 17px; }
+        .rush-controls { align-items: center; }
+        .rush-touch-controls { gap: .65rem; }
+        .rush-vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rush-vehicle { min-height: 110px; }
+        .rush-color-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+</style>
+<script src="js/highway-rush.js"></script>
+<script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
